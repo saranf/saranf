@@ -7,16 +7,25 @@ Operated a Zabbix environment monitoring **20,000+ hosts** within KT Cloud infra
 
 ---
 
-## 🔧 Zabbix Docker contributions — official [zabbix/zabbix-docker](https://github.com/zabbix/zabbix-docker) repository
+## 🔧 Zabbix ecosystem contributions
 
-**3 merged PRs + 1 upstream-adopted deployment analysis**
+**5 merged contributions across two official Zabbix repositories + 1 upstream-adopted deployment analysis**
+
+### [zabbix/zabbix-docker](https://github.com/zabbix/zabbix-docker) — 4 merged PRs + 1 adopted analysis
 
 | PR | What it fixes | Status |
 |---|---|---|
 | [#1942](https://github.com/zabbix/zabbix-docker/pull/1942) | `ZBX_ALLOW_HTTP_AUTH` authentication regression — traced to a frontend-config redesign commit that silently fell back to defaults; restored the documented variable and flagged the related regression [#1940](https://github.com/zabbix/zabbix-docker/issues/1940) | ✅ Merged into 7.4 |
 | [#1945](https://github.com/zabbix/zabbix-docker/pull/1945) | Obsolete `ZBX_JAVAGATEWAY_ENABLE` references that led users following the docs into a silent no-op Java Gateway setup — removed across READMEs, env files, and `kubernetes.yaml` | ✅ Merged into 7.4 |
+| [#1946](https://github.com/zabbix/zabbix-docker/pull/1946) | Wrong agent config include path in READMEs (`zabbix_agent.d` → `zabbix_agentd.d`) — the documented path was never included by the agents, so user alias configs were silently ignored | ✅ Merged into 7.4 |
 | [#1837](https://github.com/zabbix/zabbix-docker/pull/1837) | 10 documentation errors across `server-mysql`, `web-nginx-mysql`, and `agent` image READMEs | ✅ Merged |
 | [#1937](https://github.com/zabbix/zabbix-docker/pull/1937) | Analysis of [#1930](https://github.com/zabbix/zabbix-docker/issues/1930) — `snmptraps` volume implicit-null parsing incompatibility with some Compose parsers; maintainer adopted a similar patch | 🔁 Analysis adopted upstream |
+
+### [zabbix/community-templates](https://github.com/zabbix/community-templates) — 1 merged template
+
+| PR | Contribution | Status |
+|---|---|---|
+| [#745](https://github.com/zabbix/community-templates/pull/745) | New Zabbix 7.4 community template — a lightweight Linux security/audit baseline (agent 2): 4 operational signals behind fully macro-driven thresholds (incl. per-filesystem context macros), with audit-oriented tagging (`class=security`) so problems can be filtered and exported as compliance evidence. Designed to layer onto hosts alongside the stock Linux templates, not replace them | ✅ Merged |
 
 My troubleshooting workflow mirrors the support cycle: **reproduce → diagnose → resolve → document.**
 
