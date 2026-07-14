@@ -9,7 +9,7 @@ Operated a Zabbix environment monitoring **20,000+ hosts** within KT Cloud infra
 
 ## 🔧 Zabbix ecosystem contributions
 
-**5 merged contributions across two official Zabbix repositories + 1 upstream-adopted deployment analysis**
+**6 merged contributions across two official Zabbix repositories + 1 upstream-adopted deployment analysis**
 
 ### [zabbix/zabbix-docker](https://github.com/zabbix/zabbix-docker) — 4 merged PRs + 1 adopted analysis
 
@@ -21,11 +21,12 @@ Operated a Zabbix environment monitoring **20,000+ hosts** within KT Cloud infra
 | [#1837](https://github.com/zabbix/zabbix-docker/pull/1837) | 10 documentation errors across `server-mysql`, `web-nginx-mysql`, and `agent` image READMEs | ✅ Merged |
 | [#1937](https://github.com/zabbix/zabbix-docker/pull/1937) | Analysis of [#1930](https://github.com/zabbix/zabbix-docker/issues/1930) — `snmptraps` volume implicit-null parsing incompatibility with some Compose parsers; maintainer adopted a similar patch | 🔁 Analysis adopted upstream |
 
-### [zabbix/community-templates](https://github.com/zabbix/community-templates) — 1 merged template
+### [zabbix/community-templates](https://github.com/zabbix/community-templates) — 2 merged templates (security/audit series)
 
 | PR | Contribution | Status |
 |---|---|---|
 | [#745](https://github.com/zabbix/community-templates/pull/745) | New Zabbix 7.4 community template — a lightweight Linux security/audit baseline (agent 2): 4 operational signals behind fully macro-driven thresholds (incl. per-filesystem context macros), with audit-oriented tagging (`class=security`) so problems can be filtered and exported as compliance evidence. Designed to layer onto hosts alongside the stock Linux templates, not replace them | ✅ Merged |
+| [#748](https://github.com/zabbix/community-templates/pull/748) | New Zabbix 7.4 community template — Linux **access records** (agent active): collects SSH accepted/failed logins and sudo command execution from the auth log via `log[]` items as security-audit evidence, with a macro-driven brute-force trigger and per-distribution log-path/regex macros (RHEL & Debian families). Read-only by design | ✅ Merged |
 
 My troubleshooting workflow mirrors the support cycle: **reproduce → diagnose → resolve → document.**
 
