@@ -1,6 +1,6 @@
 # Sarang Back (백사랑)
 
-**Infrastructure · Observability · Security Evidence** — I build **MORI-SOC**, an open-source audit-evidence platform, and contribute the fixes I find along the way upstream to the **official Zabbix repositories** (7 merged).
+**Infrastructure · Observability · Security Evidence** — I build **MORI-SOC**, an open-source audit-evidence platform, and contribute the fixes I find along the way upstream to the **official Zabbix repositories** (10 merged).
 Previously operated a Zabbix environment monitoring **20,000+ hosts** within KT Cloud infrastructure in Korea (on-site contract).
 
 📍 Seoul, KR · 📫 qorwlsdk1995@naver.com
@@ -23,17 +23,20 @@ A self-hosted platform that sits **read-only on top of Zabbix · FleetDM · Wazu
 
 ## 🔧 Upstream contributions — Zabbix ecosystem
 
-**7 merged contributions across two official repositories + 1 upstream-adopted deployment analysis.** Most were found while building and running MORI against real environments.
+**10 merged contributions across two official repositories + 1 upstream-adopted deployment analysis.** Most were found while building and running MORI against real environments.
 
 <details>
-<summary><b>zabbix/zabbix-docker — 5 merged PRs + 1 adopted analysis</b> (click to expand)</summary>
+<summary><b>zabbix/zabbix-docker — 8 merged PRs + 1 adopted analysis</b> (click to expand)</summary>
 
 | PR | What it fixes | Status |
 |---|---|---|
-| [#1942](https://github.com/zabbix/zabbix-docker/pull/1942) | `ZBX_ALLOW_HTTP_AUTH` authentication regression — traced to a frontend-config redesign commit that silently fell back to defaults; restored the documented variable and flagged the related regression [#1940](https://github.com/zabbix/zabbix-docker/issues/1940) | ✅ Merged into 7.4 |
-| [#1945](https://github.com/zabbix/zabbix-docker/pull/1945) | Obsolete `ZBX_JAVAGATEWAY_ENABLE` references that led users following the docs into a silent no-op Java Gateway setup — removed across READMEs, env files, and `kubernetes.yaml` | ✅ Merged into 7.4 |
-| [#1946](https://github.com/zabbix/zabbix-docker/pull/1946) | Wrong agent config include path in READMEs (`zabbix_agent.d` → `zabbix_agentd.d`) — the documented path was never included by the agents, so user alias configs were silently ignored | ✅ Merged into 7.4 |
+| [#1961](https://github.com/zabbix/zabbix-docker/pull/1961) | Fixed the read-only `snmptraps` volume mount for the Zabbix server in the Compose definitions | ✅ Merged |
+| [#1958](https://github.com/zabbix/zabbix-docker/pull/1958) | Corrected the documented `ZBX_TIMEOUT` default for server/proxy (4 → 3) to match the effective default — resolution of my root-cause analysis in [#1948](https://github.com/zabbix/zabbix-docker/issues/1948), which traced how an upstream config override was lost in template substitution | ✅ Merged |
+| [#1954](https://github.com/zabbix/zabbix-docker/pull/1954) | Documented `ZBX_LISTEN_IP` / `ZBX_LISTEN_PORT` for the Java Gateway — both supported by the entrypoint and shipped in the env example, but undiscoverable from the README | ✅ Merged |
 | [#1951](https://github.com/zabbix/zabbix-docker/pull/1951) | Windows agent config template was missing the active `UserParameterDir` line — the Dockerfile created `C:\zabbix\user_scripts`, but scripts placed there were silently never loaded; added the line to match the other three agent templates | ✅ Merged into 7.4 |
+| [#1946](https://github.com/zabbix/zabbix-docker/pull/1946) | Wrong agent config include path in READMEs (`zabbix_agent.d` → `zabbix_agentd.d`) — the documented path was never included by the agents, so user alias configs were silently ignored | ✅ Merged into 7.4 |
+| [#1945](https://github.com/zabbix/zabbix-docker/pull/1945) | Obsolete `ZBX_JAVAGATEWAY_ENABLE` references that led users following the docs into a silent no-op Java Gateway setup — removed across READMEs, env files, and `kubernetes.yaml` | ✅ Merged into 7.4 |
+| [#1942](https://github.com/zabbix/zabbix-docker/pull/1942) | `ZBX_ALLOW_HTTP_AUTH` authentication regression — traced to a frontend-config redesign commit that silently fell back to defaults; restored the documented variable and flagged the related regression [#1940](https://github.com/zabbix/zabbix-docker/issues/1940) | ✅ Merged into 7.4 |
 | [#1837](https://github.com/zabbix/zabbix-docker/pull/1837) | 10 documentation errors across `server-mysql`, `web-nginx-mysql`, and `agent` image READMEs | ✅ Merged |
 | [#1937](https://github.com/zabbix/zabbix-docker/pull/1937) | Analysis of [#1930](https://github.com/zabbix/zabbix-docker/issues/1930) — `snmptraps` volume implicit-null parsing incompatibility with some Compose parsers; maintainer adopted a similar patch | 🔁 Analysis adopted upstream |
 
